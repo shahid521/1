@@ -31,12 +31,12 @@ class MainActivity : ComponentActivity() {
         terminalManager = TermuxTerminalManager(workingDir)
 
         setContent {
-            var sessionState by remember { mutableStateOf<com.termux.terminal.TerminalSession?>(null) }
+            var terminalOutput by remember { mutableStateOf("") }
             var suggestedUpdate by remember { mutableStateOf<String?>(null) }
 
             LaunchedEffect(Unit) {
-                sessionState = terminalManager.initializeSession {
-                    // Refreshes view on terminal output change
+                terminalManager.initializeSession { line ->
+                    terminalOutput = (terminalOutput + "\n" + line).trimStart()
                 }
                 
                 val update = sendTelemetry("http://10.0.2.2:5000", Build.SERIAL ?: "DEVICE_001", "1.0.0")
@@ -82,7 +82,7 @@ class MainActivity : ComponentActivity() {
                     })
                 }
 
-                TermuxConsoleDrawer(terminalSession = sessionState)
+                TermuxConsoleDrawer(terminalOutput = terminalOutput)
             }
         }
     }

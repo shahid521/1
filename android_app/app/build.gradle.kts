@@ -19,6 +19,19 @@ android {
         }
     }
 
+    flavorDimensions += "edition"
+    productFlavors {
+        create("normal") {
+            dimension = "edition"
+            resValue("string", "app_name", "Dara Helper")
+        }
+        create("pro") {
+            dimension = "edition"
+            applicationIdSuffix = ".pro"
+            resValue("string", "app_name", "Dara Helper Pro")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -36,7 +49,7 @@ android {
         compose = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.1"
+        kotlinCompilerExtensionVersion = "1.5.8"
     }
     packaging {
         resources {

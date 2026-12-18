@@ -23,15 +23,23 @@ jobs:
         cache: gradle
 
     - name: Grant Execute Permission for Gradlew
-      run: chmod +x android_app/gradlew || true
+      run: chmod +x android_app/gradlew
 
-    - name: Build Debug APK
+    - name: Build Normal and Pro Debug APKs
       run: |
         cd android_app
-        ./gradlew assembleDebug --stacktrace
+        ./gradlew :app:assembleNormalDebug :app:assembleProDebug --stacktrace
 
-    - name: Upload APK Artifact
+    - name: Upload Normal Debug APK
       uses: actions/upload-artifact@v4
       with:
-        name: DaraHelperTool-Debug-APK
-        path: android_app/app/build/outputs/apk/debug/app-debug.apk
+        name: DaraHelper-Normal-Debug-APK
+        path: android_app/app/build/outputs/apk/normal/debug/*.apk
+        if-no-files-found: error
+
+    - name: Upload Pro Debug APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: DaraHelper-Pro-Debug-APK
+        path: android_app/app/build/outputs/apk/pro/debug/*.apk
+        if-no-files-found: error
